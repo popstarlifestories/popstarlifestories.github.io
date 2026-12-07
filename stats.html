@@ -1,0 +1,19 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pop Life Stories | Link stats</title><link rel="icon" href="avatar.png">
+<style>body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f6f1e7;color:#141414;padding:28px 16px}main{max-width:640px;margin:0 auto}
+h1{font-family:Impact,"Arial Black",sans-serif;color:#e84a5a;margin:0 0 4px;font-size:32px}p.s{margin:0 0 22px;color:#555}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}.c{background:#fff;border:3px solid #141414;border-radius:12px;padding:12px;box-shadow:4px 4px 0 #141414}
+.c b{display:block;font-size:28px}.c span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#666}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #141414}
+td,th{padding:7px 10px;border-bottom:1px solid #ddd;text-align:right;font-size:14px}td:first-child,th:first-child{text-align:left}th{background:#141414;color:#ffd60a;font-weight:600}</style></head>
+<body><main><h1>LINK STATS</h1><p class="s">popstarlifestories.github.io: visits and clicks. Updates live.</p>
+<div class="cards"><div class="c"><b id="v">0</b><span>Visits</span></div><div class="c"><b id="k">0</b><span>Clicks</span></div><div class="c"><b id="t">0</b><span>Visits today</span></div></div>
+<h2>Clicks by link</h2><table id="links"></table><h2>Where visitors came from</h2><table id="src"></table><h2>Last 14 days</h2><table id="days"></table></main>
+<script>fetch("https://geek-network-live.techygeeks.workers.dev/lnk/stats?brand=pls").then(r=>r.json()).then(d=>{
+const T=d.total||{},D=d.days||{},S=d.src||{},n=x=>(x||0).toLocaleString("en-GB");const today=new Date().toISOString().slice(0,10);
+const clicks=Object.entries(T).filter(([k])=>k!="view");document.getElementById("v").textContent=n(T.view);
+document.getElementById("k").textContent=n(clicks.reduce((a,[,v])=>a+v,0));document.getElementById("t").textContent=n((D[today]||{}).view);
+document.getElementById("links").innerHTML="<tr><th>Link</th><th>Clicks</th></tr>"+(clicks.sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${k}</td><td>${n(v)}</td></tr>`).join("")||"<tr><td>None yet</td><td></td></tr>");
+document.getElementById("src").innerHTML="<tr><th>Source</th><th>Visits</th></tr>"+(Object.entries(S).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${k}</td><td>${n(v)}</td></tr>`).join("")||"<tr><td>None yet</td><td></td></tr>");
+const days=Object.keys(D).sort().reverse().slice(0,14);
+document.getElementById("days").innerHTML="<tr><th>Day</th><th>Visits</th><th>Clicks</th></tr>"+(days.map(k=>{const o=D[k];const c=Object.entries(o).filter(([x])=>x!="view").reduce((a,[,v])=>a+v,0);return `<tr><td>${k}</td><td>${n(o.view)}</td><td>${n(c)}</td></tr>`}).join("")||"<tr><td>None yet</td><td></td><td></td></tr>");});</script></body></html>
